@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback, useEffectEvent } from 'react';
 import { Address, fromNano } from '@ton/core';
 import { getBalance } from '../wallet/getBalance';
 import { useToast } from './Toast/ToastContext';
@@ -124,8 +124,8 @@ export const formatTonBalance = (nanoTons: bigint): string => {
   return decPart ? `${formattedInt}.${decPart} TON` : `${formattedInt} TON`;
 };
 
-export const CheckBalance: React.FC = () => {
-  const [address, setAddress] = useState<string>('');
+export const CheckBalance: React.FC<{ initialAddress?: string }> = ({ initialAddress = '' }) => {
+  const [address, setAddress] = useState(initialAddress);
   const [balance, setBalance] = useState<string | null>(null);
   const [rawNanoBalance, setRawNanoBalance] = useState<bigint | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -263,6 +263,13 @@ export const CheckBalance: React.FC = () => {
     [toast]
   );
 
+  const loadInitialBalance = useEffectEvent((value: string) => fetchBalance(value));
+  useEffect(() => {
+    if (!initialAddress) return;
+    const timer = setTimeout(() => loadInitialBalance(initialAddress), 0);
+    return () => clearTimeout(timer);
+  }, [initialAddress]);
+
   /**
    * Real-time balance fetching on address input change
    */
@@ -354,6 +361,7 @@ export const CheckBalance: React.FC = () => {
   // Clean up all timers on unmount
   useEffect(() => {
     return () => {
+      requestIdRef.current++;
       clearDebounceTimer();
       clearTimeoutTimer();
       if (updateAnimTimeoutRef.current) {
