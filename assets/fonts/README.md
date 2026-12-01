@@ -1,21 +1,22 @@
 # Hexagon Wallet — Brand Typography
 
-This directory stores web font files for Hexagon's brutalist brand identity.
+Typography follows `Материалы/Макет визуального оформления.jpg`: condensed black headlines, serif editorial copy, small monospace labels and handwritten annotations.
 
-### 1. Accent Font: `Tupo Vyaz`
-- **Family**: `Tupo Vyaz` / `tupo vyaz` / `Тупо Вязь`
+### 1. Accent Font: `Oswald`
+- **Family**: `Oswald`, weight 700, with Cyrillic support
 - **Token**: `var(--font-accent)` / `var(--font-display)`
-- **Role**: Hero banners, brutalist headlines, ticker ribbon (`.editorial-ribbon`), card titles.
-- **Expected files**:
-  - `TupoVyaz.woff2` / `TupoVyaz-Bold.woff2` (recommended)
-  - `TupoVyaz.otf` / `TupoVyaz.ttf`
+- **Role**: Hero headlines, section headings and the printed ribbon.
+- **Source**: Google Fonts stylesheet in `index.html`; system fallbacks are Arial Narrow and Impact. The reference's original display font is not included in the supplied materials.
 
-### 2. Standard Font: `Manrope`
-- **Family**: `Manrope`
+### 2. Standard Font: `IBM Plex Sans`
+- **Family**: `IBM Plex Sans`, weights 400–700, with Cyrillic support
 - **Token**: `var(--font-standard)` / `var(--font-sans)`
 - **Role**: Interface labels, body text, buttons, modals, cards.
-- **Features**: Highly stylized semi-geometric neo-grotesque with distinct cuts and full native Cyrillic support, pairs with expressive brutalist display typography.
-- **Expected files**:
-  - Loaded via Google Fonts (`index.html`), local system font, or optional offline bundle in `assets/fonts/Manrope.woff2`.
+- **Source**: Google Fonts stylesheet in `index.html`, with system UI fallbacks.
 
-> Note: `@font-face` definitions in `src/styles/tokens.css` first attempt to resolve locally installed system fonts via `local('Tupo Vyaz')` / `local('tupo vyaz')` / `local('Тупо Вязь')` / `local('Manrope')`, then fallback to web font assets, and finally to system UI fallbacks.
+### 3. Editorial and supporting type
+- **Georgia** (`--font-editorial`): introductory copy, article descriptions and the large recovery-word count.
+- **Caveat**, weight 700 (`--font-handwritten`): the `your keys!` annotation, loaded through the same Google Fonts stylesheet.
+- **System monospace** (`--font-mono`): dateline, edition details and small technical labels.
+
+Font tokens live in `src/styles/tokens.css`. No local font files are required. The white page and warm yellow masthead are deliberate adaptations of the reference requested by the user.
